@@ -1,0 +1,423 @@
+/*
+ * アプリ共通スタイル。
+ * 画面種別に関係なく使う土台（ヘッダー、フッター、タイトル、フォーム枠、入力欄、ボタン）を集約する。
+ */
+
+/* ==================================================
+   0. 全体リセット
+================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ==================================================
+   1. 画面全体
+   ※ 固定ヘッダー・固定フッター分の余白を確保する
+================================================== */
+body {
+    /* 固定ヘッダーに本文が隠れないよう、上側にヘッダー分の余白を確保する。 */
+    margin-top: 50px;
+    /* 固定フッターにボタンや入力欄が重ならないよう、下側に余白を確保する。 */
+    margin-bottom: 60px;
+    /* 各画面の背景色を白に統一し、帳票・一覧の読みやすさを優先する。 */
+    background-color: #ffffff;
+    color: #333333;
+    font-size: 15px;
+}
+
+/* ==================================================
+   2. ヘッダー・フッター共通
+================================================== */
+header,
+footer {
+    /* 各JSPで同じヘッダー/フッターを固定表示するため、画面幅いっぱいに広げる。 */
+    width: 100%;
+    position: fixed;
+    left: 0;
+    box-sizing: border-box;
+    z-index: 999;
+}
+
+header {
+    /* ヘッダーは画面上部に固定し、ログインユーザー表示を常に確認できるようにする。 */
+    top: 0;
+    background: #000000;
+    border-bottom: 5px solid #37a29B;
+    color: #ffffff;
+}
+
+footer {
+    /* フッターは画面下部に固定し、戻るリンクなどの操作位置を統一する。 */
+    bottom: 0;
+    margin: 0;
+    background: #000000;
+    border-top: 5px solid #37a29B;
+    color: #ffffff;
+}
+
+header ul,
+footer ul {
+    /* メニュー項目とログインユーザー表示を横並びにする。 */
+    display: flex;
+    flex-flow: row;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 5px 10px 0 10px;
+}
+
+header li a,
+footer li a {
+    display: inline-block;
+    padding: 5px 10px;
+    color: #ffffff;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+header li a:hover,
+footer li a:hover {
+    background: #37a29B;
+    border-radius: 5px 10px 0 0;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+header li.contact,
+footer li.contact {
+    /* ログインユーザー表示を右端へ寄せる。 */
+    margin-left: auto;
+    padding: 5px 10px;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+/* ==================================================
+   3. メインコンテナ
+================================================== */
+.container,
+.list-page-container,
+.container-fluid.list-page-container {
+    /* 一覧・フォームで同じ横幅ルールを使い、画面ごとの余白差を減らす。 */
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    padding: 5px 24px 80px 24px;
+}
+
+/* ==================================================
+   4. 画面タイトル
+================================================== */
+.list-page-title,
+h4.list-page-title {
+    /* 画面タイトルは全画面で同じ強調表現にし、現在画面を認識しやすくする。 */
+    margin: 5px 0 16px 0;
+    padding: 9px 15px;
+    color: #ffffff;
+    background-color: #37a29B;
+    border-left: 8px solid #1f6f6a;
+    border-radius: 6px;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.list-page-title::before,
+h4.list-page-title::before {
+    content: "■";
+    margin-right: 8px;
+}
+
+/* ==================================================
+   5. メッセージ表示
+================================================== */
+.alert {
+    /* 登録・更新・削除後のメッセージが本文と詰まりすぎないよう余白を取る。 */
+    margin-top: 12px;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.custom-alert-icon {
+    margin-right: 8px;
+    font-size: 18px;
+}
+
+.custom-alert-text {
+    font-weight: bold;
+}
+
+/* ==================================================
+   6. フォーム枠
+================================================== */
+.form-row {
+    /* Bootstrapの行間を少し詰め、フォーム入力項目を一覧しやすくする。 */
+    margin-bottom: 8px;
+}
+
+.form-group {
+    /* 各入力項目の下に一定の余白を取り、ラベルと次項目が詰まらないようにする。 */
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    /* ラベルを太字にし、入力欄名を現場作業者がすぐ確認できるようにする。 */
+    margin-bottom: 6px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+fieldset.form-frame {
+    /* 入力ブロックを帳票単位で囲み、現場作業者が入力範囲を把握しやすくする。 */
+    width: 100%;
+    border: 3px solid #37a29B !important;
+    border-radius: 14px;
+    padding: 28px 24px 20px 24px;
+    margin: 30px 0;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+fieldset.form-frame legend {
+    /* fieldset見出しは背景色付きにして、入力セクションの区切りを明確にする。 */
+    display: inline-block;
+    width: auto !important;
+    padding: 8px 22px;
+    margin-left: 10px;
+    margin-bottom: 15px;
+    color: #ffffff;
+    background: #37a29B;
+    border: 2px solid #37a29B;
+    border-radius: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.frame-note {
+    /* セクションの補足説明。左罫線で本文入力欄と区別する。 */
+    margin-bottom: 20px;
+    padding: 10px 14px;
+    color: #333333;
+    background: #eef7f6;
+    border-left: 6px solid #37a29B;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+/* ==================================================
+   7. 入力欄共通
+================================================== */
+.form-control {
+    /* Bootstrap標準の入力欄に、アプリ共通の角丸と枠線を統一適用する。 */
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.form-control:focus {
+    /* 入力中の欄を色で示し、タブレット操作時の入力位置を分かりやすくする。 */
+    border-color: #37a29B;
+    box-shadow: 0 0 0 0.2rem rgba(55, 162, 155, 0.25);
+}
+
+input[readonly] {
+    /* 自動計算や参照専用項目は背景色を変え、編集不可であることを示す。 */
+    background-color: #f1f1f1;
+    color: #333333;
+}
+
+input:disabled,
+select:disabled {
+    /* 権限や状態により操作できない項目は、readonlyより弱い灰色で無効状態を示す。 */
+    background-color: #e9ecef;
+    color: #777777;
+}
+
+.form-required-message {
+    /* 未入力時の警告文言はdailyFinishingWorkと同じBootstrap alert-danger表示に統一する。 */
+    display: none;
+    align-items: flex-start;
+}
+
+.form-required-message .custom-alert-icon {
+    /* Bootstrap Iconsを使い、dailyFinishingWorkの警告メッセージ表示に合わせる。 */
+    flex: 0 0 auto;
+}
+
+.input-required-error {
+    /* 未入力・入力不正の項目を赤字・赤枠で示し、登録前の確認漏れを防止する。 */
+    border: 2px solid #dc3545 !important;
+    background-color: #fff5f5 !important;
+    color: #dc3545 !important;
+    font-weight: bold !important;
+}
+
+.input-required-error::placeholder {
+    /* 未入力時はプレースホルダーも赤色にし、どの項目が未入力か分かりやすくする。 */
+    color: #dc3545 !important;
+    opacity: 1;
+}
+
+/* ==================================================
+   8. 必須ラベル
+================================================== */
+.required-label::after {
+    /* 必須項目はラベル横に統一表示し、画面ごとの位置ズレを抑える。 */
+    content: "【必須】";
+    color: red;
+    font-weight: bold;
+}
+
+.required-label_vn::after {
+    content: "【Cần thiết】";
+    color: red;
+    font-weight: bold;
+}
+
+label.required-label,
+label.required-label_vn {
+    /* ラベル文字数に左右されず、必須表示の開始位置を揃える。 */
+    display: inline-grid;
+    grid-template-columns: minmax(120px, max-content) auto;
+    align-items: center;
+    column-gap: 8px;
+}
+
+label.required-label::after,
+label.required-label_vn::after {
+    justify-self: start;
+    white-space: nowrap;
+}
+
+/* ==================================================
+   9. ボタン共通
+================================================== */
+.button-area {
+    /* 登録・更新・戻るなどの主要ボタンを中央にまとめる。 */
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.button {
+    margin: 0;
+    padding: 5px 10px 0 10px;
+}
+
+.custom-btn,
+.button-area .btn {
+    /* Bootstrapボタンの高さ・幅を統一し、画面ごとのボタンサイズ差を減らす。 */
+    height: 38px !important;
+    min-width: 110px !important;
+    margin: 0 !important;
+    padding: 7px 14px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 5px;
+    line-height: 1 !important;
+    font-size: 15px !important;
+    font-weight: bold !important;
+    vertical-align: middle !important;
+    white-space: nowrap !important;
+}
+
+.btn-draft {
+    /* 一時保存は登録と意味が違うため、注意色で区別する。 */
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #000000;
+    font-weight: bold;
+}
+
+.btn-draft:hover {
+    background-color: #e0a800;
+    border-color: #d39e00;
+    color: #000000;
+}
+
+#toggle-language-btn {
+    /* 翻訳ボタンは作業者向けの表示切替機能であり、登録・更新系ボタンと区別できるよう青系で固定する。 */
+    background-color: #007bff !important;
+    border-color: #007bff !important;
+    color: #ffffff !important;
+    margin-left: 10px !important;
+}
+
+#toggle-language-btn:hover,
+#toggle-language-btn:focus {
+    /* タブレット操作時も押下対象が分かるよう、hover/focus時は少し濃い青へ変える。 */
+    background-color: #0069d9 !important;
+    border-color: #0062cc !important;
+    color: #ffffff !important;
+}
+
+#toggle-language-btn .translation-label {
+    /* Bootstrap Icons と文字が詰まらないよう、アイコン右側に最小限の余白を確保する。 */
+    margin-left: 5px;
+}
+
+/* ==================================================
+   10. スマホ・タブレット共通調整
+================================================== */
+@media screen and (max-width: 768px) {
+    /* タブレット・小型画面では横余白を減らし、入力欄の表示領域を確保する。 */
+    .container,
+    .list-page-container,
+    .container-fluid.list-page-container {
+        padding: 15px 10px 80px 10px;
+    }
+
+    .list-page-title {
+        font-size: 18px;
+        padding: 8px 12px;
+    }
+
+    fieldset.form-frame {
+        padding: 24px 14px 18px 14px;
+    }
+
+    fieldset.form-frame legend {
+        font-size: 17px;
+        padding: 6px 18px;
+    }
+
+    .form-row {
+        /* タブレットではBootstrapのcol-sm-*を活かし、横並びレイアウトを維持する。 */
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .form-group {
+        /* max-width:768pxでwidth:100%にするとタブレットでも縦積みになるため解除する。 */
+        width: auto;
+    }
+
+    .button-area {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .custom-btn,
+    .button-area .btn {
+        width: 160px !important;
+    }
+}
+
+@media screen and (max-width: 575px) {
+    /* スマホ幅のみ、入力欄を1列にして表示崩れを防ぐ。 */
+    .form-row {
+        display: block;
+    }
+
+    .form-group,
+    .form-row [class*="col-sm-"] {
+        width: 100%;
+        max-width: 100%;
+        flex: 0 0 100%;
+    }
+}

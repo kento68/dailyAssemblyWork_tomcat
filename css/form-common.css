@@ -1,0 +1,1576 @@
+/*
+ * 組立日報フォーム専用スタイル。
+ * 共通の画面土台は app-common.css に集約し、ここでは日報フォーム固有の帳票UIだけを定義する。
+ */
+/* ==================================================
+   12. ラジオボタン・〇✕判定
+================================================== */
+/* ③検査時間の任意設定は、必須マークと同じ括弧・太字で灰色に表示して区別する。 */
+#inspectionRequirementStatus.optional-label::after {
+    content: "【任意】";
+    color: #808080;
+    font-weight: bold;
+}
+
+.radio-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 15px;
+}
+
+.radio-inline input[type="radio"] {
+    transform: scale(1.2);
+}
+
+/* ==================================================
+   12-1. 日勤夜勤区分
+   --------------------------------------------------
+   dailyMoldingWorkと同じ小さいラジオ形式にし、始業点検の〇✕判定UIとは分離する。
+================================================== */
+.shift-work-group {
+    /* 画像指定に合わせ、横長パネルをフォーム幅いっぱいに表示する。 */
+    margin-bottom: 12px;
+}
+
+.shift-work-title {
+    /* ラベル直下に横長パネルを置くため、見出し下の余白を少しだけ確保する。 */
+    margin: 0 0 6px 0;
+    font-size: 13px;
+    font-weight: bold;
+    color: #000000;
+}
+
+.shift-required-text {
+    /* 画像の指定に合わせ、必須表示だけ赤字にする。 */
+    margin-left: 8px;
+    color: #ff0000;
+    font-weight: bold;
+}
+
+.shift-radio-panel {
+    /* 画像指定に合わせ、淡い水色の横長帯と左端の青緑線で入力範囲を示す。 */
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    min-height: 36px;
+    padding: 8px 16px;
+    background-color: #eaf6f6;
+    border-left: 4px solid #2aaaa8;
+    border-radius: 5px;
+}
+
+.shift-radio-inline {
+    /* ラジオと文字を横並びにし、画像と同じコンパクトな選択肢にする。 */
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    color: #000000;
+}
+
+.shift-radio-inline input[type="radio"] {
+    /* ブラウザ標準の小さいラジオを使い、判定ボタン風の丸表示とは区別する。 */
+    display: inline-block;
+    margin: 0 2px 0 0;
+    transform: none;
+}
+
+/* ==================================================
+   12-2. 作業時間セクション区切り
+   --------------------------------------------------
+   段取・作業・片付け・初物終物検査の入力ブロックを見分けやすくする。
+================================================== */
+.sub-section-title {
+    /* 各時間ブロックの開始位置を帯見出しで示し、縦並びでも区切りを明確にする。 */
+    display: flex;
+    align-items: center;
+    min-height: 34px;
+    margin: 22px 0 12px 0;
+    padding: 7px 12px;
+    color: #0b5f61;
+    background-color: #eaf6f6;
+    border-left: 5px solid #2aaaa8;
+    border-bottom: 1px solid #b7dddd;
+    border-radius: 4px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.sub-section-title + .form-row {
+    /* 見出し直下の入力欄が詰まらないよう、最初の行だけ余白を少し整える。 */
+    margin-top: 0;
+}
+
+.judgement-area {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.judgement-label {
+    cursor: pointer;
+}
+
+.judgement-label input[type="radio"] {
+    display: none;
+}
+
+.judgement-label span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    border: 2px solid #cccccc;
+    border-radius: 50%;
+    background-color: #ffffff;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.judgement-label.ok span {
+    color: #008000;
+}
+
+.judgement-label.ng span {
+    color: #cc0000;
+}
+
+.judgement-label.ok input[type="radio"]:checked + span {
+    color: #ffffff;
+    background-color: #008000;
+    border-color: #008000;
+}
+
+.judgement-label.ng input[type="radio"]:checked + span {
+    color: #ffffff;
+    background-color: #cc0000;
+    border-color: #cc0000;
+}
+
+
+/* ==================================================
+   13. ハンコ枠
+================================================== */
+.stamp-area {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.stamp-area + fieldset.form-frame {
+    margin-top: 0 !important;
+}
+
+.stamp-box {
+    width: 95px;
+    height: 105px;
+    border: 2px solid #333333;
+    background-color: #ffffff;
+    text-align: center;
+    font-weight: bold;
+}
+
+.stamp-title {
+    height: 28px;
+    line-height: 28px;
+    border-bottom: 1px solid #333333;
+    background-color: #f1fbfa;
+    font-size: 14px;
+}
+
+.stamp-body {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.stamp-input {
+    width: 62px;
+    height: 62px;
+    border: 2px solid #cc0000;
+    border-radius: 50%;
+    color: #cc0000;
+    background-color: #ffffff;
+    text-align: center;
+    font-weight: bold;
+    font-size: 15px;
+    outline: none;
+    padding: 0;
+}
+
+.stamp-input::placeholder {
+    color: #cc0000;
+    opacity: 0.45;
+}
+
+.stamp-input:focus {
+    box-shadow: 0 0 0 3px rgba(204, 0, 0, 0.15);
+}
+
+.stamp-input.stamped {
+    border: 3px double #cc0000;
+    font-family: serif;
+    letter-spacing: 1px;
+}
+
+.stamp-body > select.stamp-select-input {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 95px !important;
+    height: 62px !important;
+    min-width: 95px !important;
+    max-width: 95px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    color: transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    opacity: 0 !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    cursor: pointer;
+    transform: translate(-50%, -50%) !important;
+    z-index: 3;
+}
+
+.stamp-body > select.stamp-select-input option,
+.mini-stamp-body > select.mini-stamp-select-input option {
+    color: #000000 !important;
+    background-color: #ffffff !important;
+    font-size: 14px !important;
+}
+
+.stamp-display {
+    width: 62px;
+    height: 62px;
+    border: 2px solid #cc0000 !important;
+    border-radius: 50% !important;
+    color: #cc0000 !important;
+    background-color: #ffffff !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: bold;
+    font-size: 10px;
+    line-height: 1.05;
+    padding: 5px;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+    white-space: normal;
+    box-sizing: border-box;
+    box-shadow: inset 0 0 0 1px rgba(204, 0, 0, 0.35);
+    position: relative;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.stamp-display:empty::before {
+    content: "印";
+    opacity: 0.45;
+    color: #cc0000;
+}
+
+.stamp-display.stamped {
+    border: 3px double #cc0000 !important;
+    color: #cc0000 !important;
+    font-family: serif;
+    box-shadow: none;
+}
+
+
+/* ==================================================
+   14. 小型ハンコ枠
+================================================== */
+.mini-stamp-box {
+    width: 90px;
+    height: 95px;
+    border: 2px solid #333333;
+    background-color: #ffffff;
+    text-align: center;
+    font-weight: bold;
+}
+
+.mini-stamp-title {
+    height: 26px;
+    line-height: 26px;
+    border-bottom: 1px solid #333333;
+    background-color: #f1fbfa;
+    font-size: 13px;
+}
+
+.mini-stamp-body {
+    height: 67px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.mini-stamp-input {
+    width: 56px;
+    height: 56px;
+    border: 2px solid #cc0000;
+    border-radius: 50%;
+    color: #cc0000;
+    background-color: #ffffff;
+    text-align: center;
+    font-weight: bold;
+    font-size: 14px;
+    outline: none;
+    padding: 0;
+}
+
+.mini-stamp-input::placeholder {
+    color: #cc0000;
+    opacity: 0.45;
+}
+
+.mini-stamp-input:focus {
+    box-shadow: 0 0 0 3px rgba(204, 0, 0, 0.15);
+}
+
+.mini-stamp-input.stamped {
+    border: 3px double #cc0000;
+    font-family: serif;
+    letter-spacing: 1px;
+}
+
+.mini-stamp-body > select.mini-stamp-select-input {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 90px !important;
+    height: 56px !important;
+    min-width: 90px !important;
+    max-width: 90px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    color: transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    opacity: 0 !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    cursor: pointer;
+    transform: translate(-50%, -50%) !important;
+    z-index: 3;
+}
+
+.mini-stamp-display {
+    width: 56px;
+    height: 56px;
+    border: 2px solid #cc0000 !important;
+    border-radius: 50% !important;
+    color: #cc0000 !important;
+    background-color: #ffffff !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: bold;
+    font-size: 9px;
+    line-height: 1.05;
+    padding: 5px;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+    white-space: normal;
+    box-sizing: border-box;
+    box-shadow: inset 0 0 0 1px rgba(204, 0, 0, 0.35);
+    position: relative;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.mini-stamp-display:empty::before {
+    content: "印";
+    opacity: 0.45;
+    color: #cc0000;
+}
+
+.mini-stamp-display.stamped {
+    border: 3px double #cc0000 !important;
+    color: #cc0000 !important;
+    font-family: serif;
+    box-shadow: none;
+}
+
+
+/* ==================================================
+   15. 点検内容表示欄
+================================================== */
+.inspection-note-box {
+    margin: 0 0 20px 0;
+    border: 2px solid #37a29B;
+    border-radius: 8px;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+.inspection-note-title {
+    padding: 8px 12px;
+    background-color: #37a29B;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.inspection-note-text {
+    padding: 12px 14px;
+    background-color: #f1fbfa;
+    color: #333333;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+
+/* ==================================================
+   16. 記入タイミング表示ボックス
+================================================== */
+.timing-box {
+    margin: 0 0 20px 0;
+    border: 2px solid #37a29B;
+    border-radius: 8px;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+.timing-title {
+    padding: 8px 12px;
+    background-color: #37a29B;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.timing-row {
+    display: flex;
+    border-top: 1px solid #d6e9e7;
+}
+
+.timing-item {
+    width: 160px;
+    padding: 8px 12px;
+    background-color: #f1fbfa;
+    font-weight: bold;
+    border-right: 1px solid #d6e9e7;
+}
+
+.timing-detail {
+    flex: 1;
+    padding: 8px 12px;
+    color: #333333;
+}
+
+
+/* ==================================================
+   17. 横型帳票テーブル共通
+   対象：④作業前準備・⑤組立不良・⑥作業終了後
+================================================== */
+.preparation-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.preparation-table,
+.assembly-defect-table,
+.workcompletion-table {
+    width: 100%;
+    /* 使用部品数に応じてJSが最小幅を更新する。15列表示・JS未実行時も入力幅を確保する。 */
+    min-width: var(--component-table-min-width, 3070px);
+    border-collapse: collapse;
+    table-layout: fixed;
+    background-color: #ffffff;
+}
+
+.preparation-table th,
+.preparation-table td,
+.assembly-defect-table th,
+.assembly-defect-table td,
+.workcompletion-table th,
+.workcompletion-table td {
+    border: 1px solid #333333;
+    padding: 6px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* 未使用の部品セル・見出し・colを同時に隠す。入力要素の順序や保存用の値は変更しない。 */
+.preparation-table .component-column-hidden,
+.assembly-defect-table .component-column-hidden,
+.workcompletion-table .component-column-hidden {
+    display: none;
+}
+
+/* 列幅を④⑤⑥で統一 */
+.preparation-table .col-side,
+.assembly-defect-table .col-side,
+.workcompletion-table .col-side {
+    width: 45px;
+}
+
+.preparation-table .col-group,
+.assembly-defect-table .col-group,
+.workcompletion-table .col-group {
+    width: 85px;
+}
+
+.preparation-table .col-row-title,
+.assembly-defect-table .col-row-title,
+.workcompletion-table .col-row-title {
+    width: 120px;
+}
+
+.preparation-table .col-item,
+.assembly-defect-table .col-item,
+.workcompletion-table .col-item {
+    width: 170px;
+}
+
+.preparation-table .col-timing,
+.assembly-defect-table .col-timing,
+.workcompletion-table .col-timing {
+    width: 260px;
+}
+
+/* テーブル内入力欄共通 */
+.preparation-table .table-input,
+.assembly-defect-table .table-input,
+.workcompletion-table .table-input {
+    width: 100%;
+    height: 34px;
+    padding: 4px 6px;
+    font-size: 13px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+
+/* ==================================================
+   18. ④ 作業前準備
+================================================== */
+
+/* --------------------------------------------------
+   18-1. ④ 作業前準備：基本レイアウト
+-------------------------------------------------- */
+.preparation-table .preparation-header-row th {
+    background-color: #e9eef3;
+    color: #000000;
+    font-weight: bold;
+    text-align: center;
+    vertical-align: middle;
+    height: 32px;
+}
+
+.preparation-table .preparation-side-title-header {
+    background-color: #d9edf7 !important;
+}
+
+.preparation-table .preparation-item-header {
+    background-color: #e6f3f8 !important;
+    color: #000000 !important;
+    font-weight: bold;
+}
+
+.preparation-table .preparation-col-header {
+    background-color: #e9ecef !important;
+    color: #000000 !important;
+    font-weight: bold;
+}
+
+.preparation-table .preparation-timing-header {
+    background-color: #f1fbfa !important;
+    color: #000000 !important;
+    font-weight: bold;
+}
+
+/* 左端：作業前準備 */
+.preparation-table .side-title {
+    background-color: #d9edf7;
+    font-weight: bold;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    letter-spacing: 2px;
+}
+
+/* 業務G・作業者・確認者印 */
+.preparation-table .group-category {
+    background-color: #d9edf7;
+    font-weight: bold;
+}
+
+/* 通常行タイトル */
+.preparation-table .row-title {
+    background-color: #eaf6fb;
+    font-weight: bold;
+}
+
+/* 記入タイミング欄 */
+.preparation-table .timing-cell {
+    background-color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: left;
+    padding-left: 12px;
+}
+
+
+/* --------------------------------------------------
+   18-2. ④ 作業前準備：自動入力項目
+   対象：部品名・構成品番・構成品名・員数
+-------------------------------------------------- */
+.preparation-table th.row-title.auto-input-title {
+    background-color: #d9d9d9 !important;
+    color: #333333 !important;
+    font-weight: bold !important;
+}
+
+.preparation-table th.row-title.auto-input-title .auto-input-label {
+    display: inline-block !important;
+    margin-top: 4px !important;
+    padding: 2px 8px !important;
+    background-color: #f5f5f5 !important;
+    border: 1px solid #999999 !important;
+    border-radius: 10px !important;
+    color: #555555 !important;
+    font-size: 11px !important;
+    font-weight: bold !important;
+}
+
+.preparation-table td.auto-input-cell {
+    background-color: #e9e9e9 !important;
+}
+
+.preparation-table td.auto-input-cell input.auto-input-field,
+.preparation-table input.auto-input-field,
+.preparation-table input.auto-input-field[readonly] {
+    background-color: #eeeeee !important;
+    border: 1px solid #b5b5b5 !important;
+    color: #555555 !important;
+    font-weight: bold !important;
+    opacity: 1 !important;
+}
+
+.preparation-table input.auto-input-field::placeholder {
+    color: #888888 !important;
+    opacity: 1 !important;
+}
+
+.preparation-table td.auto-input-cell input.auto-input-field:focus,
+.preparation-table input.auto-input-field[readonly]:focus {
+    background-color: #eeeeee !important;
+    border-color: #b5b5b5 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* 自動入力の記入タイミング欄 */
+.preparation-table .auto-input-timing {
+    background-color: #e9e9e9 !important;
+    color: #333333 !important;
+    font-weight: normal !important;
+    text-align: left;
+    padding-left: 12px;
+    line-height: 1.6;
+}
+
+.preparation-table .auto-input-timing span {
+    color: #555555;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+
+/* --------------------------------------------------
+   18-3. ④ 作業前準備：払出必要数
+   ※ 生産予定数 × 員数で自動計算
+-------------------------------------------------- */
+.preparation-table .required-issue-row {
+    background-color: #eeeeee !important;
+}
+
+.preparation-table .required-issue-title,
+.preparation-table th.row-title.required-issue-title {
+    background-color: #d9d9d9 !important;
+    color: #333333 !important;
+    font-weight: normal !important;
+    border: 1px solid #333333 !important;
+    border-radius: 0 !important;
+}
+
+.preparation-table .required-issue-title span {
+    display: inline-block !important;
+    margin-top: 4px !important;
+    padding: 2px 6px !important;
+    background-color: #f5f5f5 !important;
+    border: 1px solid #999999 !important;
+    border-radius: 10px !important;
+    color: #555555 !important;
+    font-size: 11px !important;
+    font-weight: normal !important;
+}
+
+.preparation-table .required-issue-cell,
+.preparation-table td.required-issue-cell {
+    background-color: #e9e9e9 !important;
+    border: 1px solid #333333 !important;
+    border-radius: 0 !important;
+}
+
+.preparation-table .required-issue-input,
+.preparation-table input.required-issue-input {
+    background-color: #eeeeee !important;
+    border: 1px solid #999999 !important;
+    color: #555555 !important;
+    font-weight: normal !important;
+    opacity: 1 !important;
+}
+
+.preparation-table input.required-issue-input[readonly] {
+    cursor: default;
+}
+
+.preparation-table .required-issue-timing,
+.preparation-table td.required-issue-timing {
+    background-color: #e9e9e9 !important;
+    color: #555555 !important;
+    font-weight: normal !important;
+    border: 1px solid #333333 !important;
+    border-radius: 0 !important;
+}
+
+
+/* --------------------------------------------------
+   18-4. ④ 作業前準備：実際払出数
+   ※ 後工程の数量計算に使用
+-------------------------------------------------- */
+.preparation-table .issued-quantity-row {
+    background-color: #eef7ff;
+}
+
+.preparation-table .issued-quantity-title {
+    background-color: #7db7e8 !important;
+    color: #000000;
+    font-weight: bold;
+    border: 3px solid #1f6fae !important;
+}
+
+.preparation-table .issued-quantity-title span {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 2px 6px;
+    background-color: #ffffff;
+    border: 1px solid #1f6fae;
+    border-radius: 10px;
+    color: #1f6fae;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.preparation-table .issued-quantity-cell {
+    background-color: #eef7ff !important;
+    border-top: 3px solid #1f6fae !important;
+    border-bottom: 3px solid #1f6fae !important;
+}
+
+.preparation-table .issued-quantity-input {
+    background-color: #ffffff;
+    border: 2px solid #1f6fae;
+    font-weight: bold;
+}
+
+.preparation-table .issued-quantity-input:focus {
+    border-color: #005fa3;
+    box-shadow: 0 0 0 0.2rem rgba(31, 111, 174, 0.25);
+    outline: none;
+}
+
+.preparation-table .issued-quantity-timing {
+    background-color: #eef7ff !important;
+    color: #1f6fae;
+    font-weight: bold;
+    border: 3px solid #1f6fae !important;
+}
+
+.preparation-table .issued-quantity-timing span {
+    font-size: 12px;
+    color: #cc0000;
+}
+
+
+/* ==================================================
+   19. ⑤ 組立不良
+================================================== */
+
+/* --------------------------------------------------
+   19-1. ⑤ 組立不良：基本レイアウト
+-------------------------------------------------- */
+.assembly-defect-table .assembly-header-row th {
+    background-color: #e9eef3;
+    color: #000000;
+    font-weight: bold;
+    text-align: center;
+    vertical-align: middle;
+    height: 32px;
+}
+
+.assembly-defect-table .assembly-side-title-header {
+    background-color: #d9edf7 !important;
+}
+
+.assembly-defect-table .assembly-item-header {
+    background-color: #e6f3f8 !important;
+    color: #000000 !important;
+    font-weight: bold;
+}
+
+.assembly-defect-table .assembly-col-header {
+    background-color: #e9eef3 !important;
+    color: #000000 !important;
+    font-weight: bold;
+}
+
+.assembly-defect-table .assembly-timing-header {
+    background-color: #e6f3f8 !important;
+    color: #000000 !important;
+    font-weight: bold;
+}
+
+.assembly-defect-table .assembly-side-title {
+    background-color: #d9edf7;
+    font-weight: bold;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    letter-spacing: 2px;
+}
+
+.assembly-defect-table .defect-type-title {
+    background-color: #cfe3ef !important;
+    color: #000000;
+    font-weight: bold;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    letter-spacing: 2px;
+}
+
+.assembly-defect-table .defect-label-title {
+    background-color: #eaf6fb;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.assembly-defect-table .defect-code-row {
+    background-color: #ffffff;
+}
+
+.assembly-defect-table .defect-code-cell {
+    background-color: #ffffff;
+    padding: 6px;
+}
+
+.assembly-defect-table .code-select {
+    text-align: left;
+}
+
+.assembly-defect-table .defect-section-border-top th,
+.assembly-defect-table .defect-section-border-top td {
+    border-top: 3px solid #37a29B !important;
+}
+
+
+/* --------------------------------------------------
+   19-2. ⑤ 組立不良：不良数入力欄
+   ※ 計算使用項目のため青系で強調
+-------------------------------------------------- */
+.assembly-defect-table .defect-count-row {
+    background-color: #eef7ff;
+}
+
+.assembly-defect-table .defect-count-title,
+.assembly-defect-table .defect-count-row .defect-label-title {
+    background-color: #7db7e8 !important;
+    color: #000000 !important;
+    font-weight: bold;
+    border: 3px solid #1f6fae !important;
+}
+
+.assembly-defect-table .defect-count-title span,
+.assembly-defect-table .defect-count-row .defect-label-title span {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 2px 6px;
+    background-color: #ffffff;
+    border: 1px solid #1f6fae;
+    border-radius: 10px;
+    color: #1f6fae;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.assembly-defect-table .defect-count-cell {
+    background-color: #eef7ff !important;
+    padding: 6px;
+    border-top: 3px solid #1f6fae !important;
+    border-bottom: 3px solid #1f6fae !important;
+}
+
+.assembly-defect-table .defect-count-input {
+    height: 32px;
+    background-color: #ffffff;
+    border: 2px solid #1f6fae !important;
+    border-radius: 4px;
+    color: #003b70;
+    text-align: center;
+    font-weight: bold;
+}
+
+.assembly-defect-table .defect-count-input:focus {
+    border-color: #005a9e !important;
+    box-shadow: 0 0 0 0.15rem rgba(31, 111, 174, 0.25) !important;
+    outline: none;
+}
+
+.assembly-defect-table .defect-count-input::placeholder {
+    color: #2b6f88;
+    font-weight: bold;
+    opacity: 0.75;
+}
+
+
+/* --------------------------------------------------
+   19-3. ⑤ 組立不良：説明欄・補助ラベル
+-------------------------------------------------- */
+.assembly-defect-table .defect-note-cell {
+    background-color: #f7fbff;
+    padding: 10px;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.assembly-defect-table .note-main {
+    margin-bottom: 6px;
+    color: #000000;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.assembly-defect-table .note-sub {
+    color: #444444;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.assembly-defect-table .label-help {
+    display: inline-block;
+    margin-top: 3px;
+    padding: 2px 6px;
+    background-color: #ffffff;
+    border: 1px solid #7aaec4;
+    border-radius: 10px;
+    color: #2b6f88;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+
+/* ==================================================
+   20. ⑥ 作業終了後
+================================================== */
+
+/* --------------------------------------------------
+   20-1. ⑥ 作業終了後：基本レイアウト
+-------------------------------------------------- */
+.workcompletion-table .completion-side-title {
+    background-color: #d9edf7;
+    font-weight: bold;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    letter-spacing: 2px;
+}
+
+.workcompletion-table .completion-group-title {
+    background-color: #d9edf7;
+    font-weight: bold;
+}
+
+.workcompletion-table .completion-row-title {
+    background-color: #eaf6fb;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.workcompletion-table .completion-column-label {
+    background-color: #e9ecef;
+    font-weight: bold;
+}
+
+.workcompletion-table .completion-timing-title {
+    background-color: #f1fbfa;
+    color: #000000;
+    font-weight: bold;
+}
+
+.workcompletion-table .completion-timing-cell {
+    background-color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: left;
+    padding-left: 12px;
+}
+
+.workcompletion-table .completion-normal-cell,
+.workcompletion-table .completion-check-cell {
+    background-color: #ffffff;
+}
+
+.workcompletion-table .completion-blank-title {
+    background-color: #d9edf7;
+}
+
+.workcompletion-table .completion-item-title {
+    background-color: #eaf6fb;
+    font-weight: bold;
+    text-align: center;
+}
+
+
+/* --------------------------------------------------
+   20-2. ⑥ 作業終了後：② 良品使用数
+   ※ 自動計算項目のため灰色で表示
+-------------------------------------------------- */
+.workcompletion-table .completion-good-title,
+.workcompletion-table th.completion-good-title {
+    background-color: #d9d9d9 !important;
+    color: #333333 !important;
+    font-weight: bold !important;
+    border: 1px solid #333333 !important;
+}
+
+.workcompletion-table .completion-good-title span,
+.workcompletion-table .completion-good-label {
+    display: inline-block !important;
+    margin-top: 4px !important;
+    padding: 2px 6px !important;
+    background-color: #f5f5f5 !important;
+    border: 1px solid #999999 !important;
+    border-radius: 10px !important;
+    color: #555555 !important;
+    font-size: 10px !important;
+    font-weight: bold !important;
+}
+
+.workcompletion-table .completion-good-cell,
+.workcompletion-table td.completion-good-cell {
+    background-color: #e9e9e9 !important;
+    border: 1px solid #333333 !important;
+}
+
+.workcompletion-table .completion-good-input,
+.workcompletion-table input.completion-good-input {
+    background-color: #eeeeee !important;
+    border: 1px solid #999999 !important;
+    color: #555555 !important;
+    font-weight: bold !important;
+    opacity: 1 !important;
+}
+
+.workcompletion-table input.completion-good-input[readonly] {
+    cursor: default !important;
+}
+
+.workcompletion-table .completion-good-input:focus,
+.workcompletion-table input.completion-good-input:focus {
+    border-color: #999999 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.workcompletion-table .completion-good-timing,
+.workcompletion-table td.completion-good-timing {
+    background-color: #e9e9e9 !important;
+    color: #555555 !important;
+    font-weight: bold !important;
+    border: 1px solid #333333 !important;
+}
+
+
+/* --------------------------------------------------
+   20-3. ⑥ 作業終了後：③ 不良数
+   ※ 自動集計項目のため灰色で表示
+-------------------------------------------------- */
+.workcompletion-table .completion-defect-title {
+    background-color: #d9d9d9 !important;
+    color: #333333 !important;
+    font-weight: bold !important;
+    border: 1px solid #333333 !important;
+}
+
+.workcompletion-table .completion-defect-title span {
+    display: inline-block !important;
+    margin-top: 4px !important;
+    padding: 2px 6px !important;
+    background-color: #f5f5f5 !important;
+    border: 1px solid #999999 !important;
+    border-radius: 10px !important;
+    color: #555555 !important;
+    font-size: 10px !important;
+    font-weight: bold !important;
+}
+
+.workcompletion-table .completion-defect-cell {
+    background-color: #e9e9e9 !important;
+    border: 1px solid #333333 !important;
+}
+
+.workcompletion-table .completion-defect-input {
+    background-color: #eeeeee !important;
+    border: 1px solid #999999 !important;
+    color: #555555 !important;
+    font-weight: bold !important;
+    opacity: 1 !important;
+}
+
+.workcompletion-table input.completion-defect-input[readonly] {
+    cursor: default !important;
+}
+
+.workcompletion-table .completion-defect-input:focus {
+    border-color: #999999 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.workcompletion-table .completion-defect-timing {
+    background-color: #e9e9e9 !important;
+    color: #555555 !important;
+    font-weight: bold !important;
+    border: 1px solid #333333 !important;
+}
+
+
+/* --------------------------------------------------
+   20-4. ⑥ 作業終了後：④ 残数
+   ※ 現物確認・手入力項目として青系で強調
+-------------------------------------------------- */
+.workcompletion-table .completion-remaining-title {
+    background-color: #7db7e8 !important;
+    color: #000000;
+    font-weight: bold;
+    border: 3px solid #1f6fae !important;
+}
+
+.workcompletion-table .completion-remaining-title span {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 2px 6px;
+    background-color: #ffffff;
+    border: 1px solid #1f6fae;
+    border-radius: 10px;
+    color: #1f6fae;
+    font-size: 10px;
+}
+
+.workcompletion-table .completion-remaining-cell {
+    background-color: #eef7ff !important;
+    border-top: 3px solid #1f6fae !important;
+    border-bottom: 3px solid #1f6fae !important;
+}
+
+.workcompletion-table .completion-remaining-input {
+    background-color: #ffffff;
+    border: 2px solid #1f6fae;
+    font-weight: bold;
+}
+
+.workcompletion-table .completion-remaining-timing {
+    background-color: #eef7ff !important;
+    color: #1f6fae;
+    font-weight: bold;
+    border: 3px solid #1f6fae !important;
+}
+
+
+/* ⑤補充数量：手入力は残数と同じ青系、入力不可は既存の灰色で区別する。 */
+.workcompletion-table .completion-replenishment-title {
+    background-color: #7db7e8 !important;
+    color: #000000;
+    font-weight: bold;
+    border: 3px solid #1f6fae !important;
+}
+
+.workcompletion-table .completion-replenishment-title span {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 2px 6px;
+    background-color: #ffffff;
+    border: 1px solid #1f6fae;
+    border-radius: 10px;
+    color: #1f6fae;
+    font-size: 10px;
+}
+
+.workcompletion-table .completion-replenishment-cell {
+    background-color: #eef7ff !important;
+    border-top: 3px solid #1f6fae !important;
+    border-bottom: 3px solid #1f6fae !important;
+}
+
+.workcompletion-table .completion-replenishment-input {
+    background-color: #ffffff;
+    border: 2px solid #1f6fae;
+    font-weight: bold;
+}
+
+.workcompletion-table .completion-replenishment-timing {
+    background-color: #eef7ff !important;
+    color: #1f6fae;
+    font-weight: bold;
+    border: 3px solid #1f6fae !important;
+}
+
+
+.workcompletion-table .completion-replenishment-input[readonly],
+.workcompletion-table .completion-replenishment-input:disabled {
+    background-color: #eeeeee;
+    border-color: #bdbdbd;
+    color: #666666;
+}
+
+/* --------------------------------------------------
+   20-5. ⑥ 作業終了後：⑥ 数量確認
+   ※ 自動照合項目のため灰色で表示
+-------------------------------------------------- */
+.workcompletion-table .completion-total-title {
+    background-color: #d9d9d9 !important;
+    color: #333333 !important;
+    font-weight: bold !important;
+    border: 1px solid #333333 !important;
+}
+
+.workcompletion-table .completion-total-title span {
+    display: inline-block !important;
+    margin-top: 4px !important;
+    padding: 2px 6px !important;
+    background-color: #f5f5f5 !important;
+    border: 1px solid #999999 !important;
+    border-radius: 10px !important;
+    color: #555555 !important;
+    font-size: 10px !important;
+    font-weight: bold !important;
+}
+
+.workcompletion-table .completion-total-cell {
+    background-color: #e9e9e9 !important;
+    border: 1px solid #333333 !important;
+}
+
+.workcompletion-table .completion-total-input {
+    background-color: #eeeeee !important;
+    border: 1px solid #999999 !important;
+    color: #555555 !important;
+    font-weight: bold !important;
+    opacity: 1 !important;
+}
+
+.workcompletion-table input.completion-total-input[readonly] {
+    cursor: default !important;
+}
+
+.workcompletion-table .completion-total-input:focus {
+    border-color: #999999 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.workcompletion-table .completion-total-timing {
+    background-color: #e9e9e9 !important;
+    color: #555555 !important;
+    font-weight: bold !important;
+    border: 1px solid #333333 !important;
+}
+
+
+/* --------------------------------------------------
+   20-6. ⑥ 作業終了後：数量確認判定
+-------------------------------------------------- */
+.workcompletion-table .completion-check-input {
+    text-align: center !important;
+    font-weight: bold !important;
+}
+
+/* OK：緑 */
+.workcompletion-table .completion-check-input.check-ok {
+    background-color: #d9ead3 !important;
+    color: #006100 !important;
+    border: 2px solid #6aa84f !important;
+    font-weight: bold !important;
+    text-align: center !important;
+}
+
+/* NG：赤 */
+.workcompletion-table .completion-check-input.check-ng {
+    background-color: #f4cccc !important;
+    color: #990000 !important;
+    border: 2px solid #cc0000 !important;
+    font-weight: bold !important;
+    text-align: center !important;
+}
+
+
+/* --------------------------------------------------
+   20-7. ⑥ 作業終了後：補足文字・フォーカス
+-------------------------------------------------- */
+.workcompletion-table .timing-blue {
+    color: #1f6fae;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.workcompletion-table .timing-red {
+    color: #cc0000;
+    font-size: 12px;
+}
+
+.workcompletion-table input:focus,
+.workcompletion-table select:focus {
+    border-color: #37a29B;
+    box-shadow: 0 0 0 0.15rem rgba(55, 162, 155, 0.25);
+    outline: none;
+}
+
+
+/* ==================================================
+   21. ⑦ 初物・終物確認
+================================================== */
+
+/* --------------------------------------------------
+   21-1. ⑦ 初物・終物確認：帳票テーブル
+-------------------------------------------------- */
+.final-inspection-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.final-inspection-table {
+    width: 100%;
+    min-width: 1500px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background-color: #ffffff;
+}
+
+.final-inspection-table th,
+.final-inspection-table td {
+    border: 1px solid #333333;
+    padding: 6px;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+/* 列幅 */
+.final-inspection-table .col-check-no {
+    width: 50px;
+}
+
+.final-inspection-table .col-check-item {
+    width: 130px;
+}
+
+.final-inspection-table .col-check-content {
+    width: 260px;
+}
+
+.final-inspection-table .col-check-method {
+    width: 90px;
+}
+
+.final-inspection-table .col-check-result {
+    width: 95px;
+}
+
+.final-inspection-table .col-check-worker {
+    width: 150px;
+}
+
+.final-inspection-table .col-check-checker {
+    width: 150px;
+}
+
+/* 見出し */
+.final-inspection-table .final-inspection-header-row th {
+    background-color: #e6f3f8;
+    color: #000000;
+    font-weight: bold;
+    height: 34px;
+}
+
+/* 初物確認・終物確認の大見出し */
+.final-inspection-table .inspection-main-header {
+    background-color: #d9edf7 !important;
+    font-weight: bold;
+}
+
+/* No */
+.final-inspection-table .inspection-no {
+    background-color: #e9ecef;
+    font-weight: bold;
+}
+
+/* 確認項目 */
+.final-inspection-table .inspection-item {
+    background-color: #d9edf7;
+    font-weight: bold;
+}
+
+/* 確認内容 */
+.final-inspection-table .inspection-content {
+    background-color: #ffffff;
+    font-weight: bold;
+    text-align: left;
+    padding-left: 12px;
+    white-space: normal;
+}
+
+/* 確認方法 */
+.final-inspection-table .inspection-method {
+    background-color: #f1fbfa;
+    font-weight: bold;
+}
+
+/* 確認欄 */
+.final-inspection-table .inspection-check-cell {
+    background-color: #eef7ff;
+}
+
+/* 入力欄共通 */
+.final-inspection-table .table-input {
+    width: 100%;
+    height: 34px;
+    padding: 4px 6px;
+    font-size: 13px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* 入力中 */
+.final-inspection-table input:focus,
+.final-inspection-table select:focus {
+    border-color: #37a29B;
+    box-shadow: 0 0 0 0.15rem rgba(55, 162, 155, 0.25);
+    outline: none;
+}
+
+
+/* --------------------------------------------------
+   21-2. ⑦ 初物・終物確認：備考欄
+-------------------------------------------------- */
+.final-remarks-area {
+    margin-top: 18px;
+}
+
+.final-remarks-area input {
+    height: 34px;
+}
+
+
+/* --------------------------------------------------
+   21-3. ⑦ 初物・終物確認：注意書き
+-------------------------------------------------- */
+.final-inspection-note-area {
+    width: 100%;
+    margin: -15px 0 30px 0;
+    padding: 0 12px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.final-inspection-note-box {
+    width: 620px;
+    padding: 10px 18px;
+    background-color: #ffffff;
+    border: 2px solid #333333;
+    border-radius: 12px;
+    color: #000000;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.final-inspection-point-note {
+    margin-left: auto;
+    padding-top: 10px;
+    color: #000000;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+    text-align: right;
+}
+
+/* 作業時間1～5：区分・開始・終了・作業者を組ごとに並べ、担当者の取り違えを防ぐ。 */
+.form-row.work-period-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #d8e9e8;
+}
+
+.work-period-row > .form-group {
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.work-period-row label {
+    display: block;
+    font-size: 14px;
+}
+
+.work-period-row label::after {
+    margin-left: 6px;
+}
+
+.work-period-row .form-control {
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    box-sizing: border-box;
+}
+
+/* 縦持ちタブレットでは2列にし、時刻・作業者をタッチしやすい入力幅を確保する。 */
+@media screen and (max-width: 900px) {
+    .form-row.work-period-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* スマートフォンでは既存フォームと同じ1列表示にする。 */
+@media screen and (max-width: 575px) {
+    .form-row.work-period-row { grid-template-columns: minmax(0, 1fr); }
+}
+

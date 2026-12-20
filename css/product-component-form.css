@@ -1,0 +1,167 @@
+/*
+ * 構成部品マスタフォーム専用スタイル。
+ * app-common.css にない、A～O列の構成部品入力テーブルだけを定義する。
+ */
+
+/* ==================================================
+   1. 構成部品情報テーブル：全体
+   ※ 横長表形式
+================================================== */
+.preparation-table-wrap {
+    /* A～O列で横長になるため、表だけ横スクロールできるようにする。 */
+    width: 100%;
+    overflow-x: auto;
+}
+
+.preparation-table {
+    /* 各区分列の幅を固定し、構成品番・構成品名・員数が縦横にずれないようにする。 */
+    width: 100% !important;
+    min-width: 3070px !important;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background-color: #ffffff;
+}
+
+.preparation-table th,
+.preparation-table td {
+    /* 帳票形式に見えるよう、全セルに罫線と中央揃えを適用する。 */
+    border: 1px solid #333333;
+    padding: 5px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* ==================================================
+   2. 構成部品情報テーブル：列幅
+================================================== */
+.preparation-table .col-side {
+    /* 左端の縦見出し列。入力項目ではないため細めに固定する。 */
+    width: 55px;
+}
+
+.preparation-table .col-group {
+    width: 90px;
+}
+
+.preparation-table .col-row-title {
+    width: 150px;
+}
+
+.preparation-table .col-item {
+    /* A～Oの各入力列。構成品番・構成品名を2段表示しても収まる幅を確保する。 */
+    width: 185px;
+}
+
+/* ==================================================
+   3. 構成部品情報テーブル：見出し行
+================================================== */
+.preparation-table .preparation-header-row th {
+    /* 表全体の見出し行。入力行と区別するため水色系で統一する。 */
+    background-color: #d9edf7 !important;
+    color: #000000 !important;
+    font-weight: bold !important;
+    text-align: center;
+    vertical-align: middle;
+    height: 34px;
+}
+
+.preparation-table .preparation-side-title-header {
+    background-color: #d9edf7 !important;
+}
+
+.preparation-table .preparation-item-header {
+    background-color: #e6f3f8 !important;
+    color: #000000 !important;
+    font-weight: bold !important;
+}
+
+.preparation-table .preparation-col-header {
+    background-color: #e9ecef !important;
+    color: #000000 !important;
+    font-weight: bold !important;
+}
+
+/* ==================================================
+   4. 構成部品情報テーブル：左側タイトル
+================================================== */
+.preparation-table .side-title {
+    /* 「構成部品情報」などの縦書き見出しを表示するセル。 */
+    background-color: #d9edf7 !important;
+    color: #000000 !important;
+    font-weight: bold !important;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    letter-spacing: 2px;
+}
+
+.preparation-table .row-title,
+.preparation-table th.row-title.auto-input-title {
+    background-color: #e6f3f8 !important;
+    color: #000000 !important;
+    font-weight: bold !important;
+}
+
+/* ==================================================
+   5. 構成部品情報テーブル：入力セル
+================================================== */
+.preparation-table td.auto-input-cell,
+.preparation-table .component-cell {
+    /* 入力対象セルは白背景にし、読み取り専用セルと区別する。 */
+    background-color: #ffffff !important;
+}
+
+/* ==================================================
+   6. 構成部品情報テーブル：入力欄
+================================================== */
+.preparation-table .table-input {
+    /* テーブル内入力欄はセル幅いっぱいに広げ、タブレットでも押しやすくする。 */
+    width: 100%;
+    height: 50px;
+    padding: 3px 5px;
+    font-size: 12px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.preparation-table input.auto-input-field,
+.preparation-table td.auto-input-cell input.auto-input-field {
+    /* 自動入力風のclass名だが、この画面では入力対象なので白背景・太字で表示する。 */
+    background-color: #ffffff !important;
+    border: 1px solid #999999 !important;
+    color: #333333 !important;
+    font-weight: bold !important;
+    opacity: 1 !important;
+}
+
+.preparation-table .compact-input {
+    /* 構成品番・構成品名を同じセル内に上下配置するため、高さを揃える。 */
+    height: 50px;
+    margin-bottom: 4px;
+    font-size: 12px;
+}
+
+.preparation-table .compact-input:last-child {
+    margin-bottom: 0;
+}
+
+.preparation-table input.auto-input-field::placeholder {
+    color: #777777 !important;
+    opacity: 1 !important;
+}
+
+.preparation-table input.auto-input-field:focus {
+    /* テーブル内でも通常入力欄と同じフォーカス色にし、入力中の位置を明確にする。 */
+    background-color: #ffffff !important;
+    border-color: #37a29B !important;
+    box-shadow: 0 0 0 0.15rem rgba(55, 162, 155, 0.25) !important;
+    outline: none !important;
+}
+
+/* ==================================================
+   7. スマホ・タブレット調整
+================================================== */
+@media screen and (max-width: 768px) {
+    .preparation-table {
+        min-width: 3070px !important;
+    }
+}
